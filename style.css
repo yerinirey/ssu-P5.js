@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --stage: 280px;
+  --scale: 0.46;
+  --accent: #6c5ce7;
+  --accent-2: #00b894;
+  --ink: #2d2a45;
+  --muted: #7a7793;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px 64px;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, #f3f1ff 0%, #eef6ff 45%, #fef3f6 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 배경 */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+}
+.orb-a {
+  width: 380px;
+  height: 380px;
+  background: #b8a8ff;
+  top: -80px;
+  left: -60px;
+}
+.orb-b {
+  width: 320px;
+  height: 320px;
+  background: #9fe3c9;
+  bottom: -60px;
+  right: -40px;
+}
+.orb-c {
+  width: 260px;
+  height: 260px;
+  background: #ffd0dc;
+  top: 40%;
+  left: 55%;
+}
+
+/* 헤더 */
+.hero {
+  text-align: center;
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+.eyebrow {
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-family: "Poppins", "Noto Sans KR", sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 14px;
+}
+.lead {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.lead b {
+  color: var(--ink);
+}
+
+/* 2 x 2 그리드 */
+#projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  width: 100%;
+  max-width: 660px;
+}
+
+/* 카드 */
+.card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(60, 50, 120, 0.12);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(60, 50, 120, 0.22);
+}
+
+/* 미리보기 캔버스 중앙 정렬 */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 35%, #ffffff, #f4f2fb);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(108, 92, 231, 0.08);
+}
+.stage iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: none;
+  transform-origin: center center;
+  pointer-events: auto;
+}
+/* 가로 (600 x 400) */
+.stage.landscape iframe {
+  width: 600px;
+  height: 400px;
+  transform: translate(-50%, -50%) scale(var(--scale));
+}
+/* 세로 (400 x 600) */
+.stage.portrait iframe {
+  width: 400px;
+  height: 600px;
+  transform: translate(-50%, -50%) scale(var(--scale));
+}
+
+/* 카드 정보 */
+.meta {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.num {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.tag-static {
+  background: #eceaf6;
+  color: #6b6890;
+}
+.tag-dynamic {
+  background: rgba(0, 184, 148, 0.14);
+  color: #00997b;
+  position: relative;
+}
+.tag-dynamic::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+.desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.open {
+  align-self: flex-start;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  opacity: 0.85;
+}
+.open:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+/* 페이지 푸터 */
+.page-foot {
+  margin-top: 34px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* 반응형: 좁은 화면에서 1열 */
+@media (max-width: 560px) {
+  #projects {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+}
